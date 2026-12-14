@@ -14,6 +14,7 @@ VALUES
     ('book', 'book'),
     ('dog', 'dog'),
     ('cat', 'cat'),
+    ('happy', 'happy'),
     ('science', 'science'),
     ('technology', 'technology')
 ON CONFLICT (word) DO NOTHING;
@@ -57,6 +58,13 @@ SELECT w.id, s.id, s.external_id
 FROM words w
 JOIN synsets s ON s.external_id = '13757348-n'
 WHERE w.normalized_word = 'computer'
+ON CONFLICT (word_id, synset_id) DO NOTHING;
+
+INSERT INTO word_senses (word_id, synset_id, external_id)
+SELECT w.id, s.id, s.external_id
+FROM words w
+JOIN synsets s ON s.external_id = '00000123-a'
+WHERE w.normalized_word = 'happy'
 ON CONFLICT (word_id, synset_id) DO NOTHING;
 
 
